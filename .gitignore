@@ -49,3 +49,6 @@ crashlytics-buildid.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Raw Claude session exports (contain account info); the readable transcript.md is committed instead
+Docs/Transcripts/**/*.zip
