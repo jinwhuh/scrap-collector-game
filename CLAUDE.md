@@ -17,18 +17,11 @@ station before the timer runs out, and avoid security drones.
 - **HUD:** health, time remaining, scrap carried, scrap deposited.
 - **Roguelike element:** randomize scrap / drone / repair-kit placement each run.
 
-## AI-use logging (required by the course: do this every time)
+## AI-use log
 
-The course grades documentation of how the LLM performed, so keep these files current:
-
-1. **`Docs/AI_Assets.md`**: when you create a script or other asset, add a row for it. Leave
-   "Hand edits" blank unless the user describes edits.
-2. **`Docs/AI_Task_Log.md`**: when you finish a significant task (a feature or a major fix), add
-   a draft row: date, task, what the user asked, and what had to be fixed during the session.
-   **Always leave the Result column blank.** The user fills it in after testing in Play Mode.
-   Remind the user to fill it in.
-3. Note anything report-worthy (a bug you introduced, a fix that took several tries) under
-   "Notes for the report" in the task log.
+`Docs/AI_Log.md` is required by the course. After finishing a game feature, add a task row
+(leave Result blank; the user fills it in) and list any new scripts or assets. Log only
+game-development work, not conversations about setup or process. Keep it brief.
 
 ## Conventions
 
@@ -36,4 +29,4 @@ The course grades documentation of how the LLM performed, so keep these files cu
 - Use the new Input System (`InputSystem_Actions.inputactions`), not the legacy `Input` class.
 - Drive and verify the Editor with the Unity CLI (`unity status`, `unity recompile`, etc.).
   The CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` if `unity` is not on PATH.
-- Never edit `Docs/` Result columns or the user's own notes.
+- Never fill in the Result column or edit the user's own notes in `Docs/`.
