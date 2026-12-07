@@ -77,7 +77,7 @@ public class Drone : MonoBehaviour
     {
         if (bodyMaterial == null) return;
         bodyMaterial.SetColor("_BaseColor", c);
-        bodyMaterial.SetColor("_EmissionColor", c * (c == alertColor ? 1.5f : 0.2f));
+        bodyMaterial.SetColor("_EmissionColor", c == alertColor ? c * 0.6f : Color.black); // glow only while chasing
     }
 
     protected static float FlatDistance(Vector3 a, Vector3 b) =>
