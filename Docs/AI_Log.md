@@ -77,12 +77,12 @@ The other six used the prompts from Claude's guide (to check: replace any you ch
 
 | Mesh | Input | Prompt | Tries |
 |------|-------|--------|-------|
-| Scrap: gear | Text | a single rusty mechanical gear with chipped teeth, game asset, low poly, worn orange-brown metal, isolated object, no base | |
-| Scrap: pipe | Text | a short bent rusty metal pipe with a flange on one end, game asset, low poly, isolated, no base | |
-| Scrap: battery | Text | an old industrial battery cell with dented casing and copper terminals, game asset, low poly, isolated, no base | |
-| Patrol drone | Text | a small round hovering security drone, four rotors, single glowing red eye sensor on the front, light grey metal body, sci-fi, game asset, low poly, no base | |
-| Ranged drone | Text | a bulky heavy security drone with a gun barrel mounted on the front, armored hexagonal body, light grey metal with yellow hazard stripes, game asset, low poly, no base | |
-| Repair kit | Text | a compact green metal repair toolbox with a white cross on the lid, game asset, low poly, isolated, no base | |
+| Scrap: gear | Text | a single rusty mechanical gear with chipped teeth, game asset, low poly, worn orange-brown metal, isolated object, no base | 1 |
+| Scrap: pipe | Text | a short bent rusty metal pipe with a flange on one end, game asset, low poly, isolated, no base |1 |
+| Scrap: battery | Text | an old industrial battery cell with dented casing and copper terminals, game asset, low poly, isolated, no base | 1|
+| Patrol drone | Text | a small round hovering security drone, four rotors, single glowing red eye sensor on the front, light grey metal body, sci-fi, game asset, low poly, no base |1 |
+| Ranged drone | Text | a bulky heavy security drone with a gun barrel mounted on the front, armored hexagonal body, light grey metal with yellow hazard stripes, game asset, low poly, no base | 1|
+| Repair kit | Text | a compact green metal repair toolbox with a white cross on the lid, game asset, low poly, isolated, no base |1 |
 
 Import problems seen in Unity (all 7 models):
 - Every model came in about 1 unit across, so each needed its own scale (scrap ~1.1, drones 1.6, station 6).
@@ -96,3 +96,4 @@ Exported chats, as readable Markdown:
 
 - `Transcripts/2026-12-06_setup/transcript.md`: tool setup and project planning
 - `Transcripts/2026-12-06_gameplay/transcript.md`: tasks 1–5 (movement, scrap loop, stages, drones, random station)
+- `Transcripts/2026-12-07_meshy-assets/transcript.md`: tasks 6–7 (Meshy models, Asset Store junkyard and player character)
