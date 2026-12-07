@@ -1,13 +1,18 @@
 using UnityEngine;
 
-// Shows one of its child models at random, so scrap pieces don't all look the same.
+// Shows one of its child models: a random one by default, or a given one via Show().
+// Scrap, the carried stack and dropped scrap share the same order (gear, pipe, battery).
 public class RandomVariant : MonoBehaviour
 {
     [SerializeField] GameObject[] variants;
 
-    void Awake()
+    public int Index { get; private set; }
+
+    void Awake() => Show(Random.Range(0, variants.Length));
+
+    public void Show(int index)
     {
-        int pick = Random.Range(0, variants.Length);
-        for (int i = 0; i < variants.Length; i++) variants[i].SetActive(i == pick);
+        Index = index;
+        for (int i = 0; i < variants.Length; i++) variants[i].SetActive(i == index);
     }
 }

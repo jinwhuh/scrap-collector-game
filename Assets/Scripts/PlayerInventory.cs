@@ -23,6 +23,7 @@ public class PlayerInventory : MonoBehaviour
     PlayerController controller;
     InputAction dropAction;
     GameObject[] carriedVisuals;
+    readonly System.Collections.Generic.List<int> carriedKinds = new(); // which scrap model each carried piece is
 
     void Awake()
     {
@@ -44,9 +45,10 @@ public class PlayerInventory : MonoBehaviour
         if (dropAction.WasPressedThisFrame()) DropAll();
     }
 
-    public bool TryPickUp()
+    public bool TryPickUp(int kind = 0)
     {
         if (Carried >= maxCarry) return false;
+        carriedKinds.Add(kind);
         Carried++;
         OnCarriedChanged();
         return true;
@@ -58,6 +60,7 @@ public class PlayerInventory : MonoBehaviour
         int amount = Carried;
         Deposited += amount;
         Carried = 0;
+        carriedKinds.Clear();
         OnCarriedChanged();
         ScrapDeposited?.Invoke(amount);
     }
@@ -73,16 +76,22 @@ public class PlayerInventory : MonoBehaviour
             Vector3 pos = transform.position + dir * 1.8f;
             pos.y = scrapPrefab.transform.position.y;
             Scrap s = Instantiate(scrapPrefab, pos, Quaternion.identity);
+            if (s.TryGetComponent(out RandomVariant v)) v.Show(carriedKinds[i]); // drops the same model it was
             s.BlockPickupFor(1f); // so it isn't re-collected the instant it lands
         }
         Carried = 0;
+        carriedKinds.Clear();
         OnCarriedChanged();
     }
 
     void OnCarriedChanged()
     {
         controller.SpeedMultiplier = Mathf.Max(0.1f, 1f - slowPerPiece * Carried);
-        for (int i = 0; i < carriedVisuals.Length; i++) carriedVisuals[i].SetActive(i < Carried);
+        for (int i = 0; i < carriedVisuals.Length; i++)
+        {
+            carriedVisuals[i].SetActive(i < Carried);
+            if (i < Carried && carriedVisuals[i].TryGetComponent(out RandomVariant v)) v.Show(carriedKinds[i]);
+        }
         Changed?.Invoke();
     }
 }

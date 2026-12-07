@@ -25,7 +25,7 @@ public class StageManager : MonoBehaviour
 
     [Header("Prefabs")]
     [SerializeField] Scrap scrapPrefab;
-    [SerializeField] GameObject barrierPrefab;
+    [SerializeField] GameObject[] obstaclePrefabs; // junkyard props, each with a BoxCollider fitted to it
     [SerializeField] RepairKit repairKitPrefab;
     [SerializeField] Drone patrolDronePrefab;
     [SerializeField] RangedDrone rangedDronePrefab;
@@ -192,12 +192,12 @@ public class StageManager : MonoBehaviour
         // Barriers first, then rebuild the NavMesh so drones path around them.
         for (int i = 0; i < barrierCount; i++)
         {
-            Vector3 size = new(Random.Range(2f, 6f), barrierPrefab.transform.localScale.y, Random.Range(1f, 2f));
+            var prefab = obstaclePrefabs[Random.Range(0, obstaclePrefabs.Length)];
+            Vector3 size = prefab.GetComponent<BoxCollider>().size;
             float radius = Mathf.Max(size.x, size.z) / 2f + 1.5f; // leave a gap the player can walk through
             if (!TryFindSpot(radius, minPlayerDistance + radius, out Vector3 pos)) continue;
-            pos.y = size.y / 2f;
-            var b = Instantiate(barrierPrefab, pos, Quaternion.Euler(0f, Random.value < 0.5f ? 0f : 90f, 0f), barrierParent);
-            b.transform.localScale = size;
+            pos.y = 0f;
+            var b = Instantiate(prefab, pos, Quaternion.Euler(0f, Random.Range(0, 4) * 90f, 0f), barrierParent);
             Track(b, pos, radius);
         }
         Physics.SyncTransforms();

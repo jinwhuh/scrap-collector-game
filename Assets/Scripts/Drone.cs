@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // Patrol drone: wanders the yard on the NavMesh, chases the player inside its detection
-// radius, and damages the player on contact. Turns bright red while chasing.
+// radius, and damages the player on contact. Glows red while chasing.
 [RequireComponent(typeof(NavMeshAgent))]
 public class Drone : MonoBehaviour
 {
@@ -12,16 +12,16 @@ public class Drone : MonoBehaviour
     [SerializeField] protected float loseInterestRadius = 12f;
     [SerializeField] float contactRange = 1.3f;
     [SerializeField] float contactDamage = 15f;
-    [SerializeField] Renderer bodyRenderer;
-    [SerializeField] Color idleColor = new(0.6f, 0.2f, 0.2f);
-    [SerializeField] Color alertColor = new(1f, 0.1f, 0.05f);
+    [SerializeField] Light alertLight;                 // red glow, off until the drone spots the player
+    [SerializeField] float alertIntensity = 6f;
+    [SerializeField] float glowFadeSpeed = 4f;
 
     protected NavMeshAgent agent;
     protected Transform player;
     protected PlayerHealth playerHealth;
     protected bool alerted;
     float yardHalfSize = 27f;
-    Material bodyMaterial;
+    float glow; // 0 = idle, 1 = fully alerted
 
     public void Init(PlayerHealth target, float yardHalf)
     {
@@ -33,22 +33,18 @@ public class Drone : MonoBehaviour
     protected virtual void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        if (bodyRenderer) bodyMaterial = bodyRenderer.material; // per-drone copy so each can change colour
-        SetColor(idleColor);
+        if (alertLight) alertLight.enabled = false;
     }
 
     void Update()
     {
+        UpdateGlow();
         if (player == null || playerHealth.IsDead) return;
 
         float dist = FlatDistance(transform.position, player.position);
         bool wasAlerted = alerted;
         alerted = alerted ? dist <= loseInterestRadius : dist <= detectionRadius;
-        if (alerted != wasAlerted)
-        {
-            SetColor(alerted ? alertColor : idleColor);
-            if (!alerted) agent.ResetPath();
-        }
+        if (alerted != wasAlerted && !alerted) agent.ResetPath();
 
         if (alerted) Engage(dist);
         else Patrol();
@@ -73,20 +69,18 @@ public class Drone : MonoBehaviour
             agent.SetDestination(hit.position);
     }
 
-    void SetColor(Color c)
+    // Fades the red light in while chasing (with a slow pulse) and out again afterwards.
+    void UpdateGlow()
     {
-        if (bodyMaterial == null) return;
-        bodyMaterial.SetColor("_BaseColor", c);
-        bodyMaterial.SetColor("_EmissionColor", c == alertColor ? c * 0.6f : Color.black); // glow only while chasing
+        if (!alertLight) return;
+        glow = Mathf.MoveTowards(glow, alerted ? 1f : 0f, glowFadeSpeed * Time.deltaTime);
+        alertLight.enabled = glow > 0f;
+        float pulse = 0.8f + 0.2f * Mathf.Sin(Time.time * 8f);
+        alertLight.intensity = alertIntensity * glow * pulse;
     }
 
     protected static float FlatDistance(Vector3 a, Vector3 b) =>
         Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
-
-    void OnDestroy()
-    {
-        if (bodyMaterial) Destroy(bodyMaterial);
-    }
 
     void OnDrawGizmosSelected()
     {

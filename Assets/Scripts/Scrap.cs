@@ -20,7 +20,8 @@ public class Scrap : MonoBehaviour
     void OnTriggerStay(Collider other)
     {
         if (Time.time < pickupBlockedUntil) return;
-        if (other.TryGetComponent(out PlayerInventory inventory) && inventory.TryPickUp())
+        int kind = TryGetComponent(out RandomVariant v) ? v.Index : 0;
+        if (other.TryGetComponent(out PlayerInventory inventory) && inventory.TryPickUp(kind))
             Destroy(gameObject);
     }
 }
