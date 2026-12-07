@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Drone
   patrolSpeed: 3
   chaseSpeed: 4.5
-  detectionRadius: 9
+  detectionRadius: 10
   loseInterestRadius: 12
   contactRange: 1.3
   contactDamage: 15

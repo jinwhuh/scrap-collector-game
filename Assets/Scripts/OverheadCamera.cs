@@ -9,6 +9,18 @@ public class OverheadCamera : MonoBehaviour
 
     Vector3 velocity;
 
+    // Snap straight to the player's (randomized) start spot; smoothing needs time to run,
+    // and time is frozen behind the start screen.
+    void Start() => SnapToTarget();
+
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+        transform.position = target.position + offset;
+        transform.LookAt(target.position);
+        velocity = Vector3.zero;
+    }
+
     void LateUpdate()
     {
         if (target == null) return;

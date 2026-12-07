@@ -35,6 +35,13 @@ public class StageManager : MonoBehaviour
     [SerializeField] float minStationDistance = 7f;
     [SerializeField] float minPlayerDistance = 4f;
     [SerializeField] float minDroneSpawnDistance = 15f; // drones start well away from the player
+    [SerializeField] float stationWallInset = 5f;  // station centre's distance from the wall's inner face
+    [SerializeField] float stationEndMargin = 8f;  // keep the station away from the corners
+    [SerializeField] float playerStartOffset = 5f; // player starts this far from the station, toward the middle
+
+    [Header("Scrap spread")]
+    [SerializeField] float scrapFarDistance = 45f; // at or beyond this distance from the station, scrap always spawns
+    [SerializeField, Range(0f, 1f)] float nearScrapChance = 0.15f; // spawn chance for a spot right next to the station
 
     [Header("References")]
     [SerializeField] PlayerInventory player;
@@ -42,6 +49,7 @@ public class StageManager : MonoBehaviour
     [SerializeField] Transform station;
     [SerializeField] Transform barrierParent;      // child of the NavMeshSurface
     [SerializeField] NavMeshSurface navSurface;
+    [SerializeField] OverheadCamera cameraRig;
 
     public int Stage { get; private set; }
     public int Quota { get; private set; }
@@ -59,9 +67,58 @@ public class StageManager : MonoBehaviour
     // Restart skips the start screen; only the first load shows it.
     static bool skipStartScreen;
 
+    // This project keeps static fields between Play sessions in the Editor (domain reload is off),
+    // so reset the flag each time Play starts.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => skipStartScreen = false;
+
     // Occupied spots this stage (position, radius) so things don't spawn on top of each other.
     readonly List<(Vector3 pos, float radius)> occupied = new();
     readonly List<GameObject> stageObjects = new();
+
+    static readonly string[] WallNames = { "north", "south", "east", "west" };
+    int stationWall = -1;
+    public string StationWallName => stationWall >= 0 ? WallNames[stationWall] : "";
+
+    // Awake, so the camera's Start already sees the player at the new spot.
+    void Awake()
+    {
+        MoveStation();
+        PlacePlayerBesideStation();
+    }
+
+    // Puts the station against a random wall, never the one it was just on.
+    void MoveStation()
+    {
+        int wall;
+        do wall = Random.Range(0, 4); while (wall == stationWall);
+        stationWall = wall;
+
+        float wallInner = yardHalfSize + 2.5f;           // walls sit at ±30 and are 1 thick
+        float along = Random.Range(-(wallInner - stationEndMargin), wallInner - stationEndMargin);
+        float across = wallInner - stationWallInset;
+        Vector3 pos = wall switch
+        {
+            0 => new Vector3(along, 0f, across),    // north
+            1 => new Vector3(along, 0f, -across),   // south
+            2 => new Vector3(across, 0f, along),    // east
+            _ => new Vector3(-across, 0f, along),   // west
+        };
+        station.position = new Vector3(pos.x, station.position.y, pos.z);
+        Physics.SyncTransforms();
+    }
+
+    void PlacePlayerBesideStation()
+    {
+        Vector3 toCentre = new Vector3(-station.position.x, 0f, -station.position.z).normalized;
+        Vector3 start = station.position + toCentre * playerStartOffset;
+        var cc = player.GetComponent<CharacterController>();
+        cc.enabled = false; // a CharacterController must be off to be moved directly
+        player.transform.SetPositionAndRotation(new Vector3(start.x, player.transform.position.y, start.z),
+                                                Quaternion.LookRotation(toCentre));
+        cc.enabled = true;
+        Physics.SyncTransforms();
+    }
 
     void Start()
     {
@@ -112,6 +169,12 @@ public class StageManager : MonoBehaviour
         Quota = firstQuota + quotaGrowth * (stage - 1);
         DepositedThisStage = 0;
         TimeLeft = stageTime + stageTimeGrowth * (stage - 1);
+        if (stage > 1) // stage 1's spots were picked in Awake
+        {
+            MoveStation();
+            PlacePlayerBesideStation();
+            cameraRig.SnapToTarget(); // jump with the player instead of sliding across the yard
+        }
         BuildLayout();
         StageStarted?.Invoke();
     }
@@ -140,7 +203,7 @@ public class StageManager : MonoBehaviour
         Physics.SyncTransforms();
         navSurface.BuildNavMesh();
 
-        Spawn(scrapPrefab.gameObject, Quota + extraScrap, 1.2f, minPlayerDistance);
+        Spawn(scrapPrefab.gameObject, Quota + extraScrap, 1.2f, minPlayerDistance, preferFar: true);
         Spawn(repairKitPrefab.gameObject, repairKitCount, 1.2f, minPlayerDistance);
 
         int patrol = Mathf.Min(maxPatrolDrones, 1 + Stage / 2);   // 1, 2, 2, 3, 3, ...
@@ -151,12 +214,12 @@ public class StageManager : MonoBehaviour
             d.GetComponent<Drone>().Init(playerHealth, yardHalfSize);
     }
 
-    List<GameObject> Spawn(GameObject prefab, int count, float radius, float minPlayerDist)
+    List<GameObject> Spawn(GameObject prefab, int count, float radius, float minPlayerDist, bool preferFar = false)
     {
         var result = new List<GameObject>();
         for (int i = 0; i < count; i++)
         {
-            if (!TryFindSpot(radius, minPlayerDist, out Vector3 pos)) break;
+            if (!TryFindSpot(radius, minPlayerDist, out Vector3 pos, preferFar)) break;
             pos.y = prefab.transform.position.y;
             var go = Instantiate(prefab, pos, Quaternion.identity);
             Track(go, pos, radius);
@@ -171,13 +234,16 @@ public class StageManager : MonoBehaviour
         occupied.Add((pos, radius));
     }
 
-    bool TryFindSpot(float radius, float minPlayerDist, out Vector3 pos)
+    // preferFar: spots near the station are often rejected, so more scrap lands far away.
+    bool TryFindSpot(float radius, float minPlayerDist, out Vector3 pos, bool preferFar = false)
     {
         float limit = yardHalfSize - radius * 0.5f;
-        for (int attempt = 0; attempt < 100; attempt++)
+        for (int attempt = 0; attempt < 200; attempt++)
         {
             pos = new Vector3(Random.Range(-limit, limit), 0f, Random.Range(-limit, limit));
-            if (FlatDistance(pos, station.position) < minStationDistance + radius) continue;
+            float stationDist = FlatDistance(pos, station.position);
+            if (stationDist < minStationDistance + radius) continue;
+            if (preferFar && Random.value > Mathf.Lerp(nearScrapChance, 1f, stationDist / scrapFarDistance)) continue;
             if (FlatDistance(pos, player.transform.position) < minPlayerDist) continue;
             bool clear = true;
             foreach (var (p, r) in occupied)

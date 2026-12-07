@@ -8,7 +8,7 @@ public class Drone : MonoBehaviour
 {
     [SerializeField] protected float patrolSpeed = 3f;
     [SerializeField] protected float chaseSpeed = 4.5f;   // player is 7, or 3.5 with 5 scrap
-    [SerializeField] protected float detectionRadius = 9f;
+    [SerializeField] protected float detectionRadius = 10f;
     [SerializeField] protected float loseInterestRadius = 12f;
     [SerializeField] float contactRange = 1.3f;
     [SerializeField] float contactDamage = 15f;

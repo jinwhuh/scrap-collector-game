@@ -28,7 +28,7 @@ public class Hud : MonoBehaviour
     [SerializeField] TMP_Text gameOverStats;
     [SerializeField] Button restartButton;
 
-    [SerializeField] float bannerSeconds = 2.5f;
+    [SerializeField] float bannerSeconds = 3.5f;
     [SerializeField] float lowTimeWarning = 10f;
     [SerializeField] Color normalValue = Color.white;
     [SerializeField] Color warningValue = new(1f, 0.4f, 0.35f);
@@ -83,7 +83,8 @@ public class Hud : MonoBehaviour
         if (!stages.IsRunning) return; // stage 1's banner waits for the start screen
         bannerText.text = stages.Stage == 1
             ? $"<size=60%>STAGE 1</size>\nDeposit {stages.Quota} scrap"
-            : $"<size=60%>QUOTA MET</size>\nStage {stages.Stage}: deposit {stages.Quota} scrap";
+            : $"<size=60%>QUOTA MET</size>\nStage {stages.Stage}: deposit {stages.Quota} scrap\n" +
+              $"<size=55%><color=#40CC59>Station moved to the {stages.StationWallName} wall</color></size>";
         bannerText.enabled = true;
         bannerHideAt = Time.unscaledTime + bannerSeconds;
     }
