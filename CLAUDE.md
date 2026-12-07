@@ -12,8 +12,9 @@ station before the timer runs out, and avoid security drones.
   each carried piece lowers movement speed; entering the station deposits all scrap and restores
   speed; Space drops carried scrap (can be picked up again); drones chase the player inside their
   detection radius and deal contact damage; repair kits restore 25% of max health.
-- **Win/lose:** win by depositing the target amount of scrap; lose when the timer runs out or health
-  reaches 0. Only deposited scrap counts.
+- **Win/lose (user's change, 12/6):** endless stages. Each stage's station has a deposit quota that
+  grows every stage (3, 5, 7…); meeting it starts the next stage. The timer resets each stage.
+  Lose when the timer runs out or health reaches 0; the score is stages cleared. Only deposited scrap counts.
 - **HUD:** health, time remaining, scrap carried, scrap deposited.
 - **Roguelike element:** randomize scrap / drone / repair-kit placement each run.
 
