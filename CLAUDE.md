@@ -52,9 +52,12 @@ Build with placeholder cubes first; swap in Meshy meshes in Phase 4.
 
 ## AI-use log
 
-`Docs/AI_Log.md` is required by the course. After finishing a game feature, add a task row
-(leave Result blank; the user fills it in) and list any new scripts or assets. Log only
-game-development work, not conversations about setup or process. Keep it brief.
+`Docs/AI_Log.md` is required by the course. After finishing a game feature:
+- Add a row to section 1 (leave Result blank; the user fills it in).
+- Add every new script, prefab, material, scene or mesh to section 2 (AI-made assets).
+- When the user reports something that needed fixing, append it to that task's
+  "What had to be fixed" cell, after their own words, which stay unchanged.
+Log only game-development work, not conversations about setup or process. Keep it brief.
 
 ## When the user says "wrap up this phase"
 
@@ -80,4 +83,4 @@ Remote: github.com/jinwhuh/scrap-collector-game (private, branch `main`). The re
 - Use the new Input System (`InputSystem_Actions.inputactions`), not the legacy `Input` class.
 - Drive and verify the Editor with the Unity CLI (`unity status`, `unity recompile`, etc.).
   The CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` if `unity` is not on PATH.
-- Never fill in the Result column or edit the user's own notes in `Docs/`.
+- Never fill in the Result column or change the user's own notes in `Docs/` (appending reported fixes is fine).

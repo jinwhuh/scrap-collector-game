@@ -1,28 +1,59 @@
 # AI Use Log: Scrap Collector
 
-## 1. Tasks: how well did the LLM do?
+## Hand-in checklist
+
+From the Final Submission page (due Wed 12/9, submitted as one website URL).
+
+- [x] Proposal (Google Doc, 10 pts)
+- [ ] Game: Windows build with every actor and mechanic from the proposal (10 + 10 + 10 pts, plus 20 for creativity)
+- [ ] Gameplay video showing every actor and mechanic (10 pts)
+- [ ] Final report, 1–2 page Google Doc (30 pts): intro, design process, Meshy, 3+ LLM tasks in separate paragraphs, overall view
+- [ ] GenAI records (this file): **1** transcripts, **2** AI-made asset list, **3** how the LLM did on each task
+- [ ] Website URL linking all of the above
+
+## 1. Tasks: how well did the LLM do? (requirement 3)
 
 Result: **One-shot** / **Minor fixes** / **Major fixes** / **Failed**. I fill this in after testing.
 
 | # | Date | Task | Result | What had to be fixed |
 |---|------|------|--------|----------------------|
 | 0 | 12/6 | Tool setup (Unity CLI, plugin, Editor connection) | | Claude Code's permission check blocked Claude from running the CLI installer; I ran it by hand. |
-| 1 | 12/6 | Phase 1: scrapyard greybox, WASD player movement, overhead follow camera. New: `PlayerController.cs`, `OverheadCamera.cs`, `Scenes/Scrapyard.unity`, `Materials/` (Ground, Wall, Player) | | |
-| 2 | 12/6 | Phase 2: scrap pickup on touch, carry max 5 with slowdown per piece, Space drops scrap, collection station deposits and restores speed. New: `PlayerInventory.cs`, `Scrap.cs`, `CollectionStation.cs`, `Prefabs/Scrap`, `Prefabs/CarriedScrap`, `Materials/` (Scrap, Station) | | |
-| 3 | 12/6 | Endless stages: each stage has a scrap quota that grows (3, 5, 7…), a per-stage countdown timer, scrap respawned at random spots; game over when time runs out, with Restart button; HUD (stage, time, deposited/quota, carried). New: `StageManager.cs`, `Hud.cs` | | |
+| 1 | 12/6 | Scrapyard greybox, WASD player movement, overhead follow camera | One-shot | |
+| 2 | 12/6 | Scrap pickup on touch, carry max 5 with slowdown per piece, Space drops scrap, collection station deposits and restores speed | One-shot | |
+| 3 | 12/6 | Endless stages: growing scrap quota (3, 5, 7…), per-stage timer, scrap respawned at random spots, game over on time-out with Restart button, HUD | Major fixes | include HUD with time, stage, quota, and carried. HUD text needed to be smaller and more polished; no start screen explaining the controls and objective. |
+| 4 | 12/6 | Enemies and pickups: player health; patrol drones (wander, chase, contact damage); slower ranged drones that shoot; random barriers drones path around; repair kits (+25%); more drones each stage; health bar; game over at 0 health | Minor fixes| Patrol drone first rendered cyan (MaterialPropertyBlock); Claude switched to a per-drone material. Also fix drone give up range. Patrol drones too fast for the player, so player base speed raised from 6 to 7 (drone chase speed kept at 4.5) and drone give-up range cut from 14 to 12. Health bar had rounded, faded ends; should be a solid green rectangle. |
 
-## 2. AI-made assets
+## 2. AI-made assets (requirement 2)
 
-| Asset | Tool | Notes / hand edits |
-|-------|------|--------------------|
-| | | |
+| Asset | Type | Tool | Task # | Notes / hand edits |
+|-------|------|------|--------|--------------------|
+| `PlayerController.cs` | Script | Claude Code | 1 | |
+| `OverheadCamera.cs` | Script | Claude Code | 1 | |
+| `Scenes/Scrapyard.unity` | Scene | Claude Code | 1–4 | Built by Claude through the Unity CLI |
+| `Materials/` Ground, Wall, Player | Materials | Claude Code | 1 | |
+| `PlayerInventory.cs` | Script | Claude Code | 2 | |
+| `Scrap.cs` | Script | Claude Code | 2 | |
+| `CollectionStation.cs` | Script | Claude Code | 2 | |
+| `Prefabs/` Scrap, CarriedScrap | Prefabs | Claude Code | 2 | Placeholder cubes |
+| `Materials/` Scrap, Station | Materials | Claude Code | 2 | |
+| `StageManager.cs` | Script | Claude Code | 3, 4 | |
+| `Hud.cs` | Script | Claude Code | 3, 4 | |
+| `PlayerHealth.cs` | Script | Claude Code | 4 | |
+| `Drone.cs` | Script | Claude Code | 4 | |
+| `RangedDrone.cs` | Script | Claude Code | 4 | |
+| `Projectile.cs` | Script | Claude Code | 4 | |
+| `RepairKit.cs` | Script | Claude Code | 4 | |
+| `Prefabs/` PatrolDrone, RangedDrone, Projectile, Barrier, RepairKit | Prefabs | Claude Code | 4 | Placeholder shapes until Meshy models |
+| `Materials/` Barrier, RepairKit, RepairCross, Drone, RangedDrone, DroneDark, Projectile | Materials | Claude Code | 4 | |
 
-## 3. Meshy notes
+## 3. Meshy notes (for the report)
 
 For each mesh: text or image prompt, how many tries, and any problems (scale, textures, messy shape).
 
 - 
 
-## Transcripts
+## 4. Transcripts (requirement 1)
 
-Exported chats are in `Docs/Transcripts/`.
+Exported chats, as readable Markdown:
+
+- `Transcripts/2026-12-06_setup/transcript.md`: tool setup and project planning

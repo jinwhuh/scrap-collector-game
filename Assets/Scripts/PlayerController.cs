@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] float baseSpeed = 6f;
+    [SerializeField] float baseSpeed = 7f;
     [SerializeField] float turnSpeed = 720f;   // degrees per second
     [SerializeField] float gravity = -20f;
 
