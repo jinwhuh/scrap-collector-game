@@ -73,7 +73,7 @@ Scrap Collection Station Prompt(3 tries):
 - mechanical scrap collection station, with main platform accessible by foot on all four directions. 
 - make it simpler, and no stairs, attached to floor
 
-The other six used the prompts from Claude's guide (to check: replace any you changed, and add the number of tries):
+The other six (prompts from Claude's guide):
 
 | Mesh | Input | Prompt | Tries |
 |------|-------|--------|-------|
