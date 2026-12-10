@@ -13,8 +13,7 @@ public class StageManager : MonoBehaviour
     [Header("Quota and time")]
     [SerializeField] int firstQuota = 3;
     [SerializeField] int quotaGrowth = 2;          // extra scrap needed each stage
-    [SerializeField] float stageTime = 90f;        // seconds; resets every stage
-    [SerializeField] float stageTimeGrowth = 10f;  // extra seconds per stage so bigger quotas stay possible
+    [SerializeField] float stageTime = 90f;        // seconds; resets to this every stage
 
     [Header("Per-stage counts")]
     [SerializeField] int extraScrap = 4;           // spawned on top of the quota
@@ -168,7 +167,7 @@ public class StageManager : MonoBehaviour
         Stage = stage;
         Quota = firstQuota + quotaGrowth * (stage - 1);
         DepositedThisStage = 0;
-        TimeLeft = stageTime + stageTimeGrowth * (stage - 1);
+        TimeLeft = stageTime;
         if (stage > 1) // stage 1's spots were picked in Awake
         {
             MoveStation();

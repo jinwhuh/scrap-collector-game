@@ -235,7 +235,7 @@ MonoBehaviour:
   detectionRadius: 12
   loseInterestRadius: 16
   contactRange: 1.3
-  contactDamage: 15
+  contactDamage: 20
   alertLight: {fileID: 3572898550641108670}
   alertIntensity: 6
   glowFadeSpeed: 4

@@ -1,15 +1,5 @@
 # AI Use Log: Scrap Collector
 
-## Hand-in checklist
-
-From the Final Submission page (due Wed 12/9, submitted as one website URL).
-
-- [x] Proposal (Google Doc, 10 pts)
-- [ ] Game: Windows build with every actor and mechanic from the proposal (10 + 10 + 10 pts, plus 20 for creativity)
-- [ ] Gameplay video showing every actor and mechanic (10 pts)
-- [ ] Final report, 1–2 page Google Doc (30 pts): intro, design process, Meshy, 3+ LLM tasks in separate paragraphs, overall view
-- [ ] GenAI records (this file): **1** transcripts, **2** AI-made asset list, **3** how the LLM did on each task
-- [ ] Website URL linking all of the above
 
 ## 1. Tasks: how well did the LLM do?
 

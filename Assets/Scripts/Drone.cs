@@ -11,7 +11,7 @@ public class Drone : MonoBehaviour
     [SerializeField] protected float detectionRadius = 10f;
     [SerializeField] protected float loseInterestRadius = 12f;
     [SerializeField] float contactRange = 1.3f;
-    [SerializeField] float contactDamage = 15f;
+    [SerializeField] float contactDamage = 20f;
     [SerializeField] Light alertLight;                 // red glow, off until the drone spots the player
     [SerializeField] float alertIntensity = 6f;
     [SerializeField] float glowFadeSpeed = 4f;

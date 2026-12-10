@@ -5,7 +5,7 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [SerializeField] float speed = 12f;
-    [SerializeField] float damage = 10f;
+    [SerializeField] float damage = 15f;
     [SerializeField] float lifetime = 4f;
 
     void Start() => Destroy(gameObject, lifetime);
